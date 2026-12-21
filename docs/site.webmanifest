@@ -1,0 +1,20 @@
+{
+ "name": "Ulivina",
+ "short_name": "Ulivina",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#FBFAF7",
+ "theme_color": "#FBFAF7",
+ "icons": [
+  {
+   "src": "/assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
