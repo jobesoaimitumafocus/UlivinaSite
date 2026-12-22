@@ -8,7 +8,7 @@ from legale import L
 Q = pathlib.Path(__file__).resolve().parent
 OUT = Q.parent / "docs"
 LANGS = ["it", "es", "en"]
-SHOTS = ["today", "agenda", "health", "shopping", "tree", "home"]
+SHOTS = ["today", "birthday", "cook", "agenda", "health", "shopping", "tree", "home"]
 SW, SH = 1206, 2622              # schermate iPhone 17 Pro
 CSS_V = "4"                      # cambiare quando cambia site.css o site.js (svuota la cache dei browser)
 TIT = TITOLARE or "Ulivina"
