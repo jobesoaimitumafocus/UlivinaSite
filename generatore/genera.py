@@ -95,7 +95,7 @@ def head(l, title, desc, path, alts, robots="index,follow", canon=None):
     if path == t["path"]["home"]:
         ld = '<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ulivina",
-            "operatingSystem": "iOS 26", "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "iOS 26, Android 10", "applicationCategory": "LifestyleApplication",
             "description": strip(t["desc"]), "url": SITO + path, "inLanguage": l,
             "author": {"@type": "Person", "name": "Jose"}}, ensure_ascii=False) + "</script>\n"
     return f'''<!DOCTYPE html>
