@@ -356,6 +356,7 @@ T["en"] = dict(
          p="Pick your plant from the most popular ones: Ulivina knows how often to water it for the season, the light, the pot and where it lives, and learns from the way you water. It reminds you that morning, on Apple Watch too.",
          b=["How to care for it, and what to do when leaves turn yellow, dry out or drop", "“Find the right plant”: light, time you have, pets at home, and it tells you which one to start with", "Fertilizer only in the right season, southern hemisphere included"]),
   ],
+  vid_k="See it in action", vid_h="Three minutes to see it<br>from morning to night.", vid_p="A day with Ulivina: today's things, health, groceries, cooking, plants and your olive tree growing.", vid_alt="Ulivina demo video in English",
   home_k="The whole home",
   home_h="Everything else at home,<br>finally in one place.",
   tiles=[("money", "Money, paycheck to paycheck", "How much you really have left until the next paycheck. Import a CSV or PDF statement from any bank: it learns your categories."),
