@@ -8,9 +8,9 @@ from legale import L
 Q = pathlib.Path(__file__).resolve().parent
 OUT = Q.parent / "docs"
 LANGS = ["it", "es", "en"]
-SHOTS = ["today", "birthday", "cook", "agenda", "health", "shopping", "tree", "home"]
+SHOTS = ["today", "birthday", "cook", "agenda", "health", "shopping", "plants", "tree", "home"]
 SW, SH = 1206, 2622              # schermate iPhone 17 Pro
-CSS_V = "4"                      # cambiare quando cambia site.css o site.js (svuota la cache dei browser)
+CSS_V = "5"                      # cambiare quando cambia site.css o site.js (svuota la cache dei browser)
 TIT = TITOLARE or "Ulivina"
 
 def put(rel, txt):
@@ -194,6 +194,17 @@ BRANCH = '''<svg class="branch" viewBox="0 0 400 400" aria-hidden="true" focusab
 def qa(items, open_first=False):
     return "".join(f'<details{" open" if open_first and i == 0 else ""}><summary>{q}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{a}</p></div></details>\n' for i, (q, a) in enumerate(items))
 
+def video(l):
+    """Video demo (solo se esiste per questa lingua: assets/video/ulivina-<l>.mp4)."""
+    t = T[l]; v = t.get("vid_src", l)
+    if not (Q / f"fissi/assets/video/ulivina-{v}.mp4").exists(): return ""
+    return f'''<section class="video" id="video"><div class="wrap narrow center">
+<div class="reveal"><p class="kicker">{t['vid_k']}</p><h2>{t['vid_h']}</h2><p class="body">{t['vid_p']}</p></div>
+<div class="video-frame reveal"><video controls playsinline preload="none" poster="/assets/video/ulivina-{v}.jpg" width="1080" height="1920" aria-label="{esc(t['vid_alt'])}">
+<source src="/assets/video/ulivina-{v}.mp4" type="video/mp4"></video></div>
+</div></section>
+'''
+
 # ---------- pagine ----------
 def alts(key): return {l: T[l]["path"][key] for l in LANGS}
 
@@ -254,6 +265,7 @@ def home(l, root=False):
 </div>
 </div></section>
 
+{video(l)}
 {feats}
 <section class="house" id="house"><div class="wrap">
 <div class="center reveal"><p class="kicker">{t['home_k']}</p><h2>{t['home_h']}</h2></div>
@@ -357,6 +369,9 @@ def csp_fix(txt):
     return txt.replace("'sha256-'", f"'sha256-{h}'")
 
 def main():
+    # I video demo pesano: in git c'è solo la copia in docs/. Se manca in fissi/ (copia appena scaricata), la si riprende da lì.
+    vid = Q / "fissi/assets/video"
+    if not vid.exists() and (OUT / "assets/video").exists(): shutil.copytree(OUT / "assets/video", vid)
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(Q / "fissi", OUT)
     images()
